@@ -1,0 +1,417 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------ */
+/* Theme tokens                                                        */
+/* Dark is the default. `html.light` flips surfaces, ink and accent    */
+/* text shades so every utility built from these tokens adapts.        */
+/* ------------------------------------------------------------------ */
+
+@layer base {
+  :root {
+    color-scheme: dark;
+
+    /* Surfaces */
+    --ink-950: 7 9 15;
+    --ink-900: 10 13 20;
+    --ink-850: 13 17 26;
+    --ink-800: 17 22 34;
+    --ink-750: 20 26 40;
+    --ink-700: 25 32 48;
+    --ink-600: 34 43 63;
+    --ink-500: 46 58 82;
+
+    /* Type */
+    --mist-50: 244 246 251;
+    --mist-100: 232 236 244;
+    --mist-200: 207 214 228;
+    --mist-300: 170 180 200;
+    --mist-400: 133 145 168;
+    --mist-500: 104 115 137;
+    --mist-600: 77 87 105;
+
+    /* Translucent overlays (was white) */
+    --tint: 255 255 255;
+
+    /* Accent text shades (100–300) */
+    --c-cyan-100: 207 250 254;
+    --c-cyan-200: 165 243 252;
+    --c-cyan-300: 125 238 248;
+    --c-lime-100: 236 252 203;
+    --c-lime-200: 217 249 157;
+    --c-lime-300: 211 250 122;
+    --c-amber-100: 254 243 199;
+    --c-amber-200: 253 230 138;
+    --c-amber-300: 252 211 77;
+    --c-rose-100: 255 228 230;
+    --c-rose-200: 254 205 211;
+    --c-rose-300: 253 164 175;
+    --c-violet-100: 237 233 254;
+    --c-violet-200: 221 214 254;
+    --c-violet-300: 196 181 253;
+    --c-sky-300: 125 211 252;
+
+    /* Lines drawn inside SVG / canvas diagrams */
+    --c-lab-line: 232 236 244;
+
+    /* Elevation: quiet by default; depth comes from spacing, not shadow. */
+    --shadow-panel: 0 1px 0 0 rgba(255, 255, 255, 0.03) inset, 0 10px 30px -26px rgba(0, 0, 0, 0.6);
+    --shadow-lift: 0 20px 44px -24px rgba(0, 0, 0, 0.7);
+  }
+
+  html.light {
+    color-scheme: light;
+
+    /* Surfaces: warm paper, white panels */
+    --ink-950: 236 239 246;
+    --ink-900: 246 247 251;
+    --ink-850: 255 255 255;
+    --ink-800: 248 250 252;
+    --ink-750: 241 244 249;
+    --ink-700: 230 234 242;
+    --ink-600: 216 222 233;
+    --ink-500: 194 203 219;
+
+    /* Type */
+    --mist-50: 15 23 42;
+    --mist-100: 26 35 54;
+    --mist-200: 43 55 78;
+    --mist-300: 68 82 105;
+    --mist-400: 88 101 123;
+    --mist-500: 104 117 138;
+    --mist-600: 128 139 157;
+
+    /* Translucent overlays turn into translucent ink */
+    --tint: 21 31 50;
+
+    /* Accent text shades darken for legibility on light surfaces */
+    --c-cyan-100: 22 78 99;
+    --c-cyan-200: 21 94 117;
+    --c-cyan-300: 14 116 144;
+    --c-lime-100: 54 83 20;
+    --c-lime-200: 63 98 18;
+    --c-lime-300: 77 124 15;
+    --c-amber-100: 120 53 15;
+    --c-amber-200: 146 64 14;
+    --c-amber-300: 180 83 9;
+    --c-rose-100: 136 19 55;
+    --c-rose-200: 159 18 57;
+    --c-rose-300: 190 18 60;
+    --c-violet-100: 76 29 149;
+    --c-violet-200: 91 33 182;
+    --c-violet-300: 109 40 217;
+    --c-sky-300: 3 105 161;
+
+    --c-lab-line: 30 41 59;
+
+    --shadow-panel: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -24px rgba(15, 23, 42, 0.2);
+    --shadow-lift: 0 22px 44px -26px rgba(15, 23, 42, 0.3);
+  }
+
+  html {
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+
+  /* Flat canvas: the content is the focus, not the background. */
+  body {
+    @apply bg-ink-900 font-sans text-mist-100 antialiased;
+    min-height: 100vh;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display tracking-tight text-mist-50;
+  }
+
+  ::selection {
+    background: rgba(55, 226, 240, 0.3);
+    color: #fff;
+  }
+
+  html.light ::selection {
+    background: rgba(14, 116, 144, 0.2);
+    color: #0f172a;
+  }
+
+  :focus-visible {
+    outline: 2px solid theme('colors.cyan.400');
+    outline-offset: 2px;
+  }
+
+  html.light :focus-visible {
+    outline-color: #0e7490;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.14) transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 9px;
+    height: 9px;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.13);
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.24);
+    background-clip: content-box;
+    border: 2px solid transparent;
+  }
+
+  html.light * {
+    scrollbar-color: rgba(15, 23, 42, 0.22) transparent;
+  }
+
+  html.light *::-webkit-scrollbar-thumb {
+    background: rgba(15, 23, 42, 0.2);
+    background-clip: content-box;
+    border: 2px solid transparent;
+  }
+
+  html.light *::-webkit-scrollbar-thumb:hover {
+    background: rgba(15, 23, 42, 0.34);
+    background-clip: content-box;
+    border: 2px solid transparent;
+  }
+
+  input[type='number']::-webkit-inner-spin-button,
+  input[type='number']::-webkit-outer-spin-button {
+    opacity: 0.4;
+  }
+}
+
+@layer components {
+  /* One quiet surface for the whole UI: solid fill, hairline border, soft shadow. */
+  .forge-panel {
+    @apply relative rounded-2xl border border-white/[0.06] bg-ink-850;
+    box-shadow: var(--shadow-panel);
+  }
+
+  /* Kept for existing call sites; no glow or gradient any more. */
+  .forge-panel-glow {
+    @apply forge-panel;
+  }
+
+  html.light .forge-panel {
+    border-color: rgb(var(--tint) / 0.08);
+  }
+
+  .hairline {
+    @apply border-white/[0.07];
+  }
+
+  .kbd {
+    @apply inline-flex h-5 min-w-[1.25rem] items-center justify-center rounded border border-white/15 bg-white/[0.06] px-1.5 font-mono text-[10px] font-medium text-mist-300;
+  }
+
+  /* Markdown rendering for lesson content and problem statements. */
+  .forge-prose {
+    @apply text-[15px] leading-7 text-mist-200;
+    overflow-wrap: anywhere;
+  }
+  .forge-prose > * + * {
+    @apply mt-3;
+  }
+  .forge-prose strong {
+    @apply font-semibold text-mist-50;
+  }
+  .forge-prose em {
+    @apply text-mist-100;
+  }
+  .forge-prose code {
+    @apply rounded bg-cyan-400/[0.09] px-1.5 py-0.5 font-mono text-[0.86em] text-cyan-300;
+  }
+  .forge-prose pre {
+    @apply overflow-x-auto rounded-xl border border-white/10 bg-ink-950/80 p-4 font-mono text-[13px] leading-6 text-mist-100;
+  }
+  .forge-prose pre code {
+    @apply bg-transparent p-0 text-[13px] text-inherit;
+    white-space: pre;
+  }
+  .forge-prose h3 {
+    @apply mt-6 font-display text-lg font-semibold text-mist-50;
+  }
+  .forge-prose h4 {
+    @apply mt-5 font-display text-base font-semibold text-mist-50;
+  }
+  .forge-prose ul {
+    @apply list-disc space-y-1 pl-5 marker:text-cyan-400/70;
+  }
+  .forge-prose ol {
+    @apply list-decimal space-y-1 pl-5 marker:text-cyan-400/70;
+  }
+  .forge-prose li > p {
+    @apply inline;
+  }
+  .forge-prose a {
+    @apply text-cyan-300 underline underline-offset-2 hover:text-cyan-200;
+  }
+  .forge-prose blockquote {
+    @apply border-l-2 border-cyan-400/60 pl-4 italic text-mist-300;
+  }
+  .forge-prose hr {
+    @apply border-white/10;
+  }
+  .forge-prose table {
+    @apply block w-full overflow-x-auto border-collapse text-sm;
+  }
+  .forge-prose th {
+    @apply border border-white/10 bg-white/[0.04] px-3 py-1.5 text-left font-display text-mist-50;
+  }
+  .forge-prose td {
+    @apply border border-white/10 px-3 py-1.5 align-top;
+  }
+
+  .forge-prose-compact {
+    @apply text-sm leading-6;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Light-mode corrections for fixed-shade utilities                    */
+/* ------------------------------------------------------------------ */
+
+/* Shade 400 stays bright for solid fills (buttons, bars, badges). When it is
+   used as text or an icon on a light surface, darken it for contrast. */
+html.light .text-cyan-400 {
+  color: #0e7490;
+}
+html.light .text-lime-400 {
+  color: #4d7c0f;
+}
+html.light .text-lime-400\/80 {
+  color: rgb(77 124 15 / 0.85);
+}
+html.light .text-amber-400 {
+  color: #b45309;
+}
+html.light .text-rose-400 {
+  color: #be123c;
+}
+html.light .text-rose-400\/80 {
+  color: rgb(190 18 60 / 0.85);
+}
+html.light .text-sky-400 {
+  color: #0369a1;
+}
+
+/* Dark text on bright accent buttons (primary, lime, amber, numbered chips). */
+html.light .text-ink-950 {
+  color: #06121f;
+}
+
+/* Gradient stops keep their vivid hue in light mode (progress bars, charts). */
+html.light .to-cyan-300 {
+  --tw-gradient-to: #22d3ee;
+}
+html.light .to-lime-300 {
+  --tw-gradient-to: #84cc16;
+}
+html.light .to-amber-300 {
+  --tw-gradient-to: #f59e0b;
+}
+html.light .to-violet-300 {
+  --tw-gradient-to: #8b5cf6;
+}
+html.light .to-rose-300 {
+  --tw-gradient-to: #fb7185;
+}
+
+/* Hover states of solid accent buttons stay bright, never the dark text shade. */
+html.light .hover\:bg-cyan-300:hover {
+  background-color: #67e8f9;
+}
+html.light .hover\:bg-lime-300:hover {
+  background-color: #bef264;
+}
+html.light .hover\:bg-amber-300:hover {
+  background-color: #fcd34d;
+}
+
+/* Arrow bullets in problem constraints keep their accent hue. */
+html.light .marker\:text-cyan-400\/70::marker {
+  color: rgb(14 116 144 / 0.7);
+}
+html.light .marker\:text-amber-400\/70::marker {
+  color: rgb(180 83 9 / 0.7);
+}
+
+/* ------------------------------------------------------------------ */
+/* Desktop (Electron) window                                           */
+/* The grey title bar is hidden; native window buttons sit top-left.  */
+/* ------------------------------------------------------------------ */
+
+.forge-desktop-brand {
+  display: none;
+}
+.forge-focus-drag {
+  -webkit-app-region: drag;
+}
+
+.is-desktop .forge-topbar {
+  -webkit-app-region: drag;
+  padding-left: 84px;
+}
+
+.is-desktop .forge-navrail {
+  -webkit-app-region: drag;
+  padding-top: 40px;
+}
+
+.is-desktop .forge-rail-brand {
+  display: none;
+}
+
+.is-desktop .forge-topbar a,
+.is-desktop .forge-topbar button,
+.is-desktop .forge-navrail a,
+.is-desktop .forge-navrail button {
+  -webkit-app-region: no-drag;
+}
+
+@media (min-width: 1024px) {
+  .is-desktop .forge-topbar {
+    padding-left: 1.25rem;
+  }
+  .is-desktop .forge-desktop-brand {
+    display: flex;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

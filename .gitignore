@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Build output and packaged apps
+dist/
+release/
+coverage/
+.vite/
+
+# Local secrets and environment
+.env.local
+.env.*.local
+.env
+
+# Tool and OS files
+.DS_Store
+*.log
+.freebuff/
+.cloud-attachments/

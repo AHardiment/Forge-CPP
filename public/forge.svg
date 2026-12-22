@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="tile" x1="0.15" y1="0" x2="0.85" y2="1">
+      <stop offset="0" stop-color="#56eefb"/>
+      <stop offset="0.5" stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#0fb3c7"/>
+    </linearGradient>
+    <linearGradient id="letter" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#12263c"/>
+      <stop offset="1" stop-color="#06121f"/>
+    </linearGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+  </defs>
+
+  <!-- Rounded cyan tile with a transparent margin, as macOS icons expect -->
+  <rect x="24" y="24" width="464" height="464" rx="104" fill="url(#tile)"/>
+  <rect x="27" y="27" width="458" height="458" rx="101" stroke="#ffffff" stroke-opacity="0.28" stroke-width="3"/>
+
+  <!-- Dark F mark, centred in the tile -->
+  <g transform="translate(-9.1 -9.1) scale(8.2857)">
+    <path d="M18 46V18h28v8H27v6h15v8H27v6h-9Z" fill="#04202c" opacity="0.3" filter="url(#soft)"/>
+    <path d="M18 46V18h28v8H27v6h15v8H27v6h-9Z" fill="url(#letter)"/>
+  </g>
+</svg>

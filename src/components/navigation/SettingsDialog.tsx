@@ -1,12 +1,12 @@
-import { useEffect, useRef, useState } from 'react';
-import { CheckCircle2, Download, RotateCcw, ShieldAlert, Terminal, Upload } from 'lucide-react';
+import { useRef, useState } from 'react';
+import { CheckCircle2, Download, RotateCcw, ShieldAlert, Upload } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Modal } from '@/components/ui/dialog';
 import { Input, Select, Switch } from '@/components/ui/inputs';
 import { useForgeStore } from '@/stores/forgeStore';
 import { useUiStore } from '@/stores/uiStore';
 import { EDITOR_THEMES, type EditorThemeId } from '@/lib/monaco';
-import { executionAdapter, checkExecutionHealth } from '@/services/execution';
+import { CompilerSettingsStatus } from '@/components/feedback/CompilerReadiness';
 import { backupFileName, parseBackup, serialiseBackup } from '@/services/persistence/transfer';
 import type { CppStandard, ProgressState, ThemeMode } from '@/types';
 
@@ -31,7 +31,6 @@ export function SettingsDialog({ open, onClose }: { open: boolean; onClose: () =
   const replaceState = useForgeStore((s) => s.replaceState);
   const [name, setName] = useState(profile?.displayName ?? '');
   const [confirmReset, setConfirmReset] = useState(false);
-  const [health, setHealth] = useState<{ ok: boolean; detail: string } | null>(null);
   const [importError, setImportError] = useState<string | null>(null);
   const [pendingImport, setPendingImport] = useState<ProgressState | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -83,22 +82,16 @@ export function SettingsDialog({ open, onClose }: { open: boolean; onClose: () =
     });
   };
 
-  useEffect(() => {
-    if (!open) return;
-    setName(profile?.displayName ?? '');
-    setConfirmReset(false);
-    setImportError(null);
-    setPendingImport(null);
-    let cancelled = false;
-    checkExecutionHealth()
-      .then((result) => {
-        if (!cancelled) setHealth({ ok: result.ok, detail: result.compiler ?? result.detail });
-      })
-      .catch(() => undefined);
-    return () => {
-      cancelled = true;
-    };
-  }, [open, profile?.displayName]);
+  const [wasOpen, setWasOpen] = useState(open);
+  if (open !== wasOpen) {
+    setWasOpen(open);
+    if (open) {
+      setName(profile?.displayName ?? '');
+      setConfirmReset(false);
+      setImportError(null);
+      setPendingImport(null);
+    }
+  }
 
   return (
     <>
@@ -205,23 +198,8 @@ export function SettingsDialog({ open, onClose }: { open: boolean; onClose: () =
         </section>
 
         <section className="py-3">
-          <h3 className="mb-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-mist-500">Execution backend</h3>
-          <div className="flex items-start gap-2.5 rounded-xl border border-white/[0.07] bg-ink-900/60 p-3">
-            <Terminal className="mt-0.5 h-4 w-4 shrink-0 text-cyan-300" aria-hidden="true" />
-            <div className="min-w-0 text-xs leading-5">
-              <p className="font-medium text-mist-100">
-                {executionAdapter.label}
-                {health ? (
-                  <span className={health.ok ? 'ml-2 text-lime-300' : 'ml-2 text-rose-300'}>
-                    {health.ok ? 'online' : 'offline'}
-                  </span>
-                ) : null}
-              </p>
-              <p className="mt-0.5 break-words text-mist-500">
-                {health ? health.detail : executionAdapter.description}
-              </p>
-            </div>
-          </div>
+          <h3 className="mb-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-mist-500">C++ runner</h3>
+          {open ? <CompilerSettingsStatus /> : null}
         </section>
 
         <section className="pt-3">

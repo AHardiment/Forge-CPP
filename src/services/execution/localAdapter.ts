@@ -5,6 +5,8 @@ export interface ExecutionHealth {
   ok: boolean;
   detail: string;
   compiler?: string;
+  /** True when the local runner server could not be reached at all. */
+  runnerUnreachable?: boolean;
 }
 
 /**
@@ -16,7 +18,7 @@ export interface ExecutionHealth {
 export class LocalExecutionAdapter implements ExecutionAdapter {
   readonly id = 'local';
   readonly label = 'Local C++ runner';
-  readonly description = 'Compiles and runs real C++ on this machine through the local dev server (g++/clang++, temp directory, time limit).';
+  readonly description = 'Compiles and runs C++ on this computer with g++ or clang++ in a temporary folder with a time limit.';
 
   async execute(request: ExecutionRequest): Promise<ExecutionResult> {
     try {
@@ -30,9 +32,7 @@ export class LocalExecutionAdapter implements ExecutionAdapter {
       }
       return (await response.json()) as ExecutionResult;
     } catch {
-      return internalError(
-        'The local execution service is unreachable. Start the app with "npm run dev" (or "npm run preview" after a build) so the C++ runner is available.',
-      );
+      return internalError('The local runner did not answer. Restart FORGE and try again.');
     }
   }
 }
@@ -52,7 +52,8 @@ export async function checkExecutionHealth(): Promise<ExecutionHealth> {
   } catch {
     return {
       ok: false,
-      detail: 'The local execution service is unreachable. Run "npm run dev" to enable real C++ compilation.',
+      runnerUnreachable: true,
+      detail: 'The local runner did not answer. Restart FORGE and try again.',
     };
   }
 }

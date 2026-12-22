@@ -6,6 +6,7 @@ import { cn } from '@/lib/utils';
 import { ErrorBoundary } from '@/components/feedback/ErrorBoundary';
 import { PageLoader } from '@/components/feedback/EmptyState';
 import { NotificationStack } from '@/components/feedback/NotificationStack';
+import { CompilerBanner } from '@/components/feedback/CompilerReadiness';
 import { MobileNav } from './MobileNav';
 import { NavRail } from './NavRail';
 import { ShortcutSheet } from './ShortcutSheet';
@@ -67,6 +68,7 @@ export function AppShell() {
             !focusMode && 'pb-28 lg:pb-20',
           )}
         >
+          <CompilerBanner />
           <ErrorBoundary>
             <Suspense fallback={<PageLoader />}>
               <AnimatePresence mode="wait" initial={false}>

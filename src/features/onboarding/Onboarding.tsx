@@ -15,6 +15,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/inputs';
 import { BrandMark } from '@/components/navigation/NavRail';
+import { CompilerStatusCard } from '@/components/feedback/CompilerReadiness';
 import { useForgeStore } from '@/stores/forgeStore';
 import { cn } from '@/lib/utils';
 
@@ -27,7 +28,7 @@ const GOALS = [
 
 const HIGHLIGHTS = [
   { icon: Eye, title: 'Learn by seeing and doing', body: 'Interactive demos, prediction steps and real C++ execution in every lesson.' },
-  { icon: Code2, title: 'Real compiler, real tests', body: 'Every solution compiles and runs in C++20 against public and hidden test cases.' },
+  { icon: Code2, title: 'Real compiler, real tests', body: 'Your code compiles and runs on this computer against public and hidden test cases.' },
   { icon: FlaskConical, title: 'Visual labs and timed tests', body: 'Memory, sorting, graphs and DP simulators, plus a full assessment simulator with reports.' },
   { icon: Trophy, title: 'Progress that means something', body: 'XP, achievements, streaks and a mastery matrix built from your quiz, exercise and review results.' },
 ];
@@ -82,9 +83,11 @@ export function Onboarding() {
             ))}
           </ul>
 
-          <p className="mt-6 flex items-center gap-2 text-xs text-mist-500">
+          <CompilerStatusCard />
+
+          <p className="mt-4 flex items-center gap-2 text-xs text-mist-500">
             <ShieldCheck className="h-4 w-4 text-lime-400" aria-hidden="true" />
-            Local mode: no account needed. Your progress is stored only in this browser.
+            No account needed. Your progress stays on this computer.
           </p>
         </motion.div>
 
@@ -158,8 +161,8 @@ export function Onboarding() {
             Enter FORGE <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Button>
           <p className="mt-3 text-center text-[11px] leading-4 text-mist-500">
-            Code runs on a local C++ compiler through the dev server. Progress, settings and code drafts persist in this
-            browser.
+            Progress, settings and code drafts are saved on this computer. Running code needs a C++ compiler; see the
+            check on the left.
           </p>
         </motion.form>
       </div>

@@ -57,9 +57,12 @@ function safeEnv(): Record<string, string> {
 
 function missingCompilerMessage(): string {
   if (IS_WINDOWS) {
-    return 'No C++ compiler (g++ or clang++) was found. Install MSYS2 MinGW-w64 (g++) or LLVM (clang++) and add it to your PATH.';
+    return 'No C++ compiler was found. Install MSYS2 MinGW-w64 (g++) or LLVM (clang++), add it to your PATH, then restart FORGE.';
   }
-  return 'No C++ compiler (g++ or clang++) was found. Install Xcode Command Line Tools on macOS or build-essential on Linux.';
+  if (process.platform === 'darwin') {
+    return 'No C++ compiler was found. Open Terminal, run "xcode-select --install", then restart FORGE.';
+  }
+  return 'No C++ compiler was found. Install g++ (for example "sudo apt install build-essential"), then restart FORGE.';
 }
 
 /* ------------------------------------------------------------------ */

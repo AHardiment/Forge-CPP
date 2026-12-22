@@ -47,9 +47,12 @@ jobs:
         shell: pwsh
         run: |
           choco install nsis -y --no-progress
+          $makensis = Join-Path ${env:ProgramFiles(x86)} 'NSIS\makensis.exe'
+          if (-not (Test-Path $makensis)) { throw "makensis not found at $makensis" }
           $version = node -p "require('./package.json').version"
           Push-Location scripts
-          makensis /DPRODUCT_VERSION=$version installer.nsi
+          & $makensis /DPRODUCT_VERSION=$version installer.nsi
+          if ($LASTEXITCODE -ne 0) { throw "makensis failed with exit code $LASTEXITCODE" }
           Pop-Location
           Move-Item scripts/FORGE-Setup-win64.exe FORGE-Setup-win64.exe
 

@@ -1,4 +1,4 @@
-# FORGE: Build the mind behind the code
+# FORGE:
 
 FORGE is a C++ learning app. It has a twelve-module course, 60 lessons, 96 practice
 problems, real C++ compilation and execution, a Monaco editor, visual labs, flashcards,

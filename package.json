@@ -9,7 +9,7 @@
     "dev": "vite",
     "desktop": "npm run build && npm run package:mac && open release/FORGE-darwin-arm64/FORGE.app",
     "desktop:dev": "npm run build && electron .",
-    "package:mac": "node scripts/package.mjs mac",
+    "package:mac": "node scripts/package.mjs mac && node scripts/dmg.mjs",
     "package:win": "node scripts/package.mjs win",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",

@@ -15,7 +15,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - os: macos-latest
+          # Intel runner: builds the arm64 app bundle cross-arch, then makes the DMG.
+          # The Apple-silicon runner pool is often busy for a long time.
+          - os: macos-15-intel
             name: macOS-arm64
             package_cmd: npm run package:mac
           - os: windows-latest
@@ -40,21 +42,25 @@ jobs:
 
       - run: ${{ matrix.package_cmd }}
 
-      - name: Zip the app (macOS)
-        if: runner.os == 'macOS'
-        shell: bash
-        run: ditto -c -k --sequesterRsrc --keepParent release/FORGE-darwin-arm64/FORGE.app FORGE-macOS-arm64.zip
-
-      - name: Zip the app (Windows)
+      - name: Build Windows installer
         if: runner.os == 'Windows'
         shell: pwsh
-        run: Compress-Archive -Path release/FORGE-win32-x64 -DestinationPath FORGE-Windows-x64.zip
+        run: |
+          choco install nsis -y --no-progress
+          $version = node -p "require('./package.json').version"
+          Push-Location scripts
+          makensis /DPRODUCT_VERSION=$version installer.nsi
+          Pop-Location
+          Move-Item scripts/FORGE-Setup-win64.exe FORGE-Setup-win64.exe
 
       - name: Upload build artifact
         uses: actions/upload-artifact@v4
         with:
           name: FORGE-${{ matrix.name }}
-          path: FORGE-*.zip
+          path: |
+            FORGE-macOS-arm64.dmg
+            FORGE-Setup-win64.exe
+          if-no-files-found: error
 
   release:
     needs: build
@@ -67,10 +73,10 @@ jobs:
           path: artifacts
           merge-multiple: true
 
-      - name: Create release and upload zips
+      - name: Create release and upload installers
         shell: bash
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release view "${GITHUB_REF_NAME}" --repo "${GITHUB_REPOSITORY}" >/dev/null 2>&1 || gh release create "${GITHUB_REF_NAME}" --repo "${GITHUB_REPOSITORY}" --title "FORGE ${GITHUB_REF_NAME#v} (Beta)" --notes "Early beta build for macOS (Apple silicon) and Windows (x64). Read the README for download steps and the C++ compiler requirement. Back up your progress before you update." --prerelease
-          gh release upload "${GITHUB_REF_NAME}" artifacts/FORGE-*.zip --clobber --repo "${GITHUB_REPOSITORY}"
+          gh release view "${GITHUB_REF_NAME}" --repo "${GITHUB_REPOSITORY}" >/dev/null 2>&1 || gh release create "${GITHUB_REF_NAME}" --repo "${GITHUB_REPOSITORY}" --title "FORGE ${GITHUB_REF_NAME#v} (Beta)" --notes "Early beta build for macOS (Apple silicon) and Windows (x64). Read the README for install steps and the C++ compiler requirement. Back up your progress before you update." --prerelease
+          gh release upload "${GITHUB_REF_NAME}" artifacts/FORGE-macOS-arm64.dmg artifacts/FORGE-Setup-win64.exe --clobber --repo "${GITHUB_REPOSITORY}"

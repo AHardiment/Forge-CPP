@@ -13,12 +13,12 @@ FORGE is in early beta. Features and saved progress formats may change before ve
 
 Grab the latest app from the [Releases](../../releases) page:
 
-- **macOS (Apple silicon)**: `FORGE-macOS-arm64.zip`. Unzip it and move `FORGE.app` to Applications.
-- **Windows (x64)**: `FORGE-Windows-x64.zip`. Unzip it and run `FORGE.exe`.
+- **macOS (Apple silicon)**: `FORGE-macOS-arm64.dmg`. Open the disk image, then drag FORGE into the Applications folder.
+- **Windows (x64)**: `FORGE-Setup-win64.exe`. Run the installer. It installs FORGE for your user (no admin rights needed) and adds Desktop and Start Menu shortcuts.
 
 The builds are not code-signed, so macOS Gatekeeper or Windows SmartScreen shows a
-warning on first open. On macOS, right-click the app and choose Open. On Windows, choose
-More info then Run anyway.
+warning on first open. On macOS, right-click FORGE in Applications and choose Open (only
+the first time). On Windows, choose More info then Run anyway.
 
 The app needs a C++ compiler on your machine to run code:
 
@@ -83,8 +83,8 @@ packaged by the release workflow. For quick development without packaging, use
 | --- | --- |
 | `npm run dev` | Start the app with the local C++ execution endpoints (`/api/health`, `/api/execute`). |
 | `npm run desktop` | Build, package for macOS (`release/FORGE-darwin-arm64/FORGE.app`), and open it. |
-| `npm run package:mac` | Build and package for macOS without opening the app. |
-| `npm run package:win` | Build and package for Windows x64 (`release/FORGE-win32-x64/FORGE.exe`). |
+| `npm run package:mac` | Package for macOS without opening the app, and build `release/FORGE-macOS-arm64.dmg` (needs macOS; run `npm run build` first). |
+| `npm run package:win` | Package for Windows x64 (`release/FORGE-win32-x64/FORGE.exe`). The CI job also builds the NSIS installer from `scripts/installer.nsi`. |
 | `npm run desktop:dev` | Quick desktop launch with Electron straight from the project folder (no packaging). |
 | `npm run build` | Type-check (`tsc --noEmit`) and build the production bundle into `dist/`. |
 | `npm run preview` | Serve the built app (the execution plugin is active here too). |

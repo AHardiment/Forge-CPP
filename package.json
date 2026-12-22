@@ -11,7 +11,7 @@
     "desktop:dev": "npm run build && electron .",
     "package:mac": "node scripts/package.mjs mac && node scripts/dmg.mjs",
     "package:win": "node scripts/package.mjs win",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && vite build && node scripts/build-server.mjs",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
@@ -41,6 +41,7 @@
   },
   "devDependencies": {
     "@electron/packager": "^20.3.1",
+    "esbuild": "^0.25.12",
     "@eslint/js": "^10.0.1",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",

@@ -1,6 +1,6 @@
 import { app, BrowserWindow, nativeImage, session, shell } from 'electron';
 import path from 'node:path';
-import { preview } from 'vite';
+import { startDesktopServer } from '../dist-server/desktopServer.mjs';
 
 /**
  * Desktop wrapper for FORGE.
@@ -24,19 +24,9 @@ function appIconPath() {
 }
 
 async function startServer() {
-  const root = app.getAppPath();
-  server = await preview({
-    root,
-    preview: {
-      host: '127.0.0.1',
-      port: 4173,
-      strictPort: false,
-      open: false,
-    },
-  });
-  const url = server.resolvedUrls?.local?.[0];
-  if (!url) throw new Error('The local preview server did not report a URL.');
-  return url;
+  const started = await startDesktopServer(app.getAppPath());
+  server = started;
+  return started.url;
 }
 
 async function createWindow() {
@@ -130,5 +120,5 @@ app.on('window-all-closed', () => {
 });
 
 app.on('will-quit', () => {
-  server?.httpServer?.close();
+  server?.close?.();
 });

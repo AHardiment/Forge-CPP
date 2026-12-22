@@ -18,6 +18,9 @@ const arch = isWin ? 'x64' : 'arm64';
 const pkg = JSON.parse(readFileSync(path.join(root, 'package.json'), 'utf8'));
 
 const ignore = [
+  // The app has no runtime node_modules: the desktop server is bundled into
+  // dist-server by scripts/build-server.mjs.
+  /^\/node_modules($|\/)/,
   /^\/release($|\/)/,
   /^\/\.git($|\/)/,
   /^\/\.github($|\/)/,

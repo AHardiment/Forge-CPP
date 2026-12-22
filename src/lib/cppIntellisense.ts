@@ -415,6 +415,7 @@ export function registerCppIntellisense(): void {
       const lineText = model.getLineContent(position.lineNumber);
       const before = lineText.slice(0, position.column - 1);
       const memberContext = /(\.|->)\s*[A-Za-z_]*$/.test(before);
+      const qualifiedStd = /(?:^|[^\w:])std::\s*[A-Za-z_]*$/.test(before);
 
       if (memberContext) {
         return {
@@ -468,12 +469,14 @@ export function registerCppIntellisense(): void {
 
       for (const fn of FUNCTIONS) {
         if (fn.label.startsWith('std::')) {
+          const bare = fn.label.slice(5);
           suggestions.push({
-            label: fn.label.slice(5),
+            label: bare,
             kind: CompletionItemKind.Function,
             detail: fn.detail,
             documentation: { value: fn.doc },
-            insertText: fn.label,
+            // When the user already typed `std::`, insert the bare name so it is not doubled.
+            insertText: qualifiedStd ? bare : fn.label,
             range,
           });
         } else {

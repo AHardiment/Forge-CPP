@@ -102,6 +102,14 @@ describe('C++ intellisense', () => {
     expect(labels.some((l) => l.toLowerCase().includes('for'))).toBe(true);
   });
 
+  it('does not double the std:: prefix when completing inside the std namespace', () => {
+    const typed = fakeModel('    std::setp');
+    const result = captured.completion?.provideCompletionItems(typed, { lineNumber: 1, column: 14 });
+    const setprecision = result?.suggestions.find((s) => s.label === 'setprecision');
+    expect(setprecision).toBeDefined();
+    expect(setprecision?.insertText).toBe('setprecision');
+  });
+
   it('shows hover docs for standard names', () => {
     const model = fakeModel('std::vector<int> v;');
     const hover = captured.hover?.provideHover(model, { lineNumber: 1, column: 8 });

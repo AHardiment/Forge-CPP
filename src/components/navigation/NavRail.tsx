@@ -59,12 +59,12 @@ export function NavRail() {
         <Link
           to="/progress"
           className="flex flex-col items-center gap-1 rounded-xl px-2 py-1.5 text-center transition-colors hover:bg-white/[0.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70"
-          aria-label={`Level ${level.level}: ${level.title}. View progress.`}
         >
-          <span className="flex h-7 w-7 items-center justify-center rounded-full border border-white/10 font-display text-xs font-semibold text-mist-200">
+          <span className="flex h-7 w-7 items-center justify-center rounded-full border border-white/10 font-display text-xs font-semibold text-mist-200" aria-hidden="true">
             {level.level}
           </span>
-          <span className="text-[9px] font-medium uppercase tracking-[0.12em] text-mist-500">Lv {level.level}</span>
+          <span className="text-[9px] font-medium uppercase tracking-[0.12em] text-mist-500">Level {level.level}</span>
+          <span className="sr-only">: {level.title}. View progress.</span>
         </Link>
       </div>
     </aside>

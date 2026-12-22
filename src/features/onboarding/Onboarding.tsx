@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
 import {
   ArrowRight,
@@ -51,7 +52,7 @@ export function Onboarding() {
 
   return (
     <div className="relative min-h-screen overflow-hidden">
-      <div className="mx-auto grid min-h-screen w-full max-w-6xl items-center gap-10 px-5 py-10 lg:grid-cols-[1.1fr_1fr] lg:gap-14 lg:px-8">
+      <main className="mx-auto grid min-h-screen w-full max-w-6xl items-center gap-10 px-5 py-10 lg:grid-cols-[1.1fr_1fr] lg:gap-14 lg:px-8">
         {/* Left: pitch */}
         <motion.div
           initial={reduce ? false : { opacity: 0, y: 14 }}
@@ -95,6 +96,11 @@ export function Onboarding() {
           </p>
           <p className="mt-2 text-[11px] leading-4 text-mist-500">
             Early beta {APP_VERSION}. Some features and saved progress formats may change before version 1.0.
+          </p>
+          <p className="mt-4 text-xs text-mist-400">
+            <Link to="/accessibility" className="underline underline-offset-2 hover:text-mist-100">
+              Accessibility statement
+            </Link>
           </p>
         </motion.div>
 
@@ -172,7 +178,7 @@ export function Onboarding() {
             check on the left.
           </p>
         </motion.form>
-      </div>
+      </main>
     </div>
   );
 }

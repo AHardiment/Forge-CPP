@@ -27,6 +27,9 @@ const AssessmentRunnerPage = lazy(() => import('@/features/assessments/Assessmen
 const AssessmentReportPage = lazy(() => import('@/features/assessments/AssessmentReportPage'));
 const ProgressPage = lazy(() => import('@/features/analytics/ProgressPage'));
 const ReferencePage = lazy(() => import('@/features/reference/ReferencePage'));
+const AccessibilityPage = lazy(() =>
+  import('@/features/accessibility/AccessibilityPage').then((module) => ({ default: module.AccessibilityPage })),
+);
 
 function NotFoundPage() {
   return (
@@ -47,7 +50,17 @@ export default function App() {
   const profile = useForgeStore((s) => s.profile);
 
   if (!profile) {
-    return <Onboarding />;
+    return (
+      <BrowserRouter>
+        <ScrollToTop />
+        <Suspense fallback={<PageLoader />}>
+          <Routes>
+            <Route path="accessibility" element={<AccessibilityPage />} />
+            <Route path="*" element={<Onboarding />} />
+          </Routes>
+        </Suspense>
+      </BrowserRouter>
+    );
   }
 
   return (
@@ -75,6 +88,7 @@ export default function App() {
               <Route path="assessments/:assessmentId/report/:attemptId" element={<AssessmentReportPage />} />
               <Route path="progress" element={<ProgressPage />} />
               <Route path="reference" element={<ReferencePage />} />
+              <Route path="accessibility" element={<AccessibilityPage />} />
               <Route path="*" element={<NotFoundPage />} />
             </Route>
           </Routes>

@@ -201,11 +201,31 @@ function LessonSession({ lesson, module }: { lesson: Lesson; module: Module | un
               <button
                 key={item.id}
                 type="button"
+                id={`lesson-step-tab-${item.id}`}
                 role="tab"
                 aria-selected={current}
+                aria-controls="lesson-step-panel"
+                tabIndex={current ? 0 : -1}
                 aria-label={`Step ${i + 1}: ${STEP_KIND_LABEL[item.kind] ?? item.kind}${done ? ' (completed)' : ''}`}
                 title={`${i + 1}. ${STEP_KIND_LABEL[item.kind] ?? item.kind}`}
                 onClick={() => goTo(i)}
+                onKeyDown={(event) => {
+                  let next = -1;
+                  if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
+                    next = (i + 1) % steps.length;
+                  } else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
+                    next = (i - 1 + steps.length) % steps.length;
+                  } else if (event.key === 'Home') {
+                    next = 0;
+                  } else if (event.key === 'End') {
+                    next = steps.length - 1;
+                  }
+                  if (next < 0) return;
+                  event.preventDefault();
+                  const target = steps[next];
+                  goTo(next);
+                  if (target) document.getElementById(`lesson-step-tab-${target.id}`)?.focus();
+                }}
                 className={cn(
                   'flex h-7 shrink-0 items-center gap-1.5 rounded-lg px-2 text-[11px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70',
                   current
@@ -235,6 +255,9 @@ function LessonSession({ lesson, module }: { lesson: Lesson; module: Module | un
       <AnimatePresence mode="wait" initial={false}>
         <motion.section
           key={step.id}
+          id="lesson-step-panel"
+          role="tabpanel"
+          aria-labelledby={`lesson-step-tab-${step.id}`}
           initial={reduce ? false : { opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           exit={reduce ? { opacity: 0 } : { opacity: 0, y: -6 }}

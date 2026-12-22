@@ -224,7 +224,7 @@ function StructureCard({ structure }: { structure: DsaStructure }) {
       <div className="flex-1 p-5">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
-            <h3 className="font-display text-lg font-semibold leading-snug text-mist-50">{structure.name}</h3>
+            <h2 className="font-display text-lg font-semibold leading-snug text-mist-50">{structure.name}</h2>
             <p className="mt-0.5 text-xs font-medium text-cyan-300/90">{structure.tagline}</p>
           </div>
           <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-cyan-400/20 bg-cyan-400/[0.07] text-cyan-300">
@@ -238,9 +238,9 @@ function StructureCard({ structure }: { structure: DsaStructure }) {
 
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
           <section className="rounded-xl border border-lime-400/15 bg-lime-400/[0.03] p-3.5">
-            <h4 className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-lime-300">
+            <h3 className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-lime-300">
               <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" /> Use it when
-            </h4>
+            </h3>
             <ul className="mt-2 space-y-1.5">
               {structure.useWhen.map((item) => (
                 <li key={item} className="flex gap-2 text-xs leading-5 text-mist-300">
@@ -251,9 +251,9 @@ function StructureCard({ structure }: { structure: DsaStructure }) {
             </ul>
           </section>
           <section className="rounded-xl border border-rose-400/15 bg-rose-400/[0.03] p-3.5">
-            <h4 className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-rose-300">
+            <h3 className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-rose-300">
               <TriangleAlert className="h-3.5 w-3.5" aria-hidden="true" /> Avoid when
-            </h4>
+            </h3>
             <ul className="mt-2 space-y-1.5">
               {structure.avoidWhen.map((item) => (
                 <li key={item} className="flex gap-2 text-xs leading-5 text-mist-300">
@@ -266,7 +266,7 @@ function StructureCard({ structure }: { structure: DsaStructure }) {
         </div>
 
         <div className="mt-4">
-          <h4 className="text-[10px] font-semibold uppercase tracking-[0.14em] text-mist-500">Practice it</h4>
+          <h3 className="text-[10px] font-semibold uppercase tracking-[0.14em] text-mist-500">Practice it</h3>
           <div className="mt-2">
             <RelatedProblems
               ids={structure.problemIds}
@@ -357,7 +357,7 @@ function AlgorithmCard({ algorithm }: { algorithm: DsaAlgorithm }) {
   return (
     <article className="forge-panel flex flex-col p-5">
       <div className="flex items-start justify-between gap-3">
-        <h3 className="font-display text-lg font-semibold leading-snug text-mist-50">{algorithm.name}</h3>
+        <h2 className="font-display text-lg font-semibold leading-snug text-mist-50">{algorithm.name}</h2>
         <Badge tone={categoryTone(algorithm.category)} className="shrink-0">
           {algorithm.category}
         </Badge>
@@ -371,9 +371,9 @@ function AlgorithmCard({ algorithm }: { algorithm: DsaAlgorithm }) {
       </div>
 
       <div className="mt-4">
-        <h4 className="flex items-center gap-1.5 text-xs font-medium text-mist-500">
+        <h3 className="flex items-center gap-1.5 text-xs font-medium text-mist-500">
           <Lightbulb className="h-3.5 w-3.5" aria-hidden="true" /> Recognise it when…
-        </h4>
+        </h3>
         <ul className="mt-2 space-y-1.5">
           {algorithm.recognise.map((cue) => (
             <li key={cue} className="flex gap-2 text-sm leading-6 text-mist-300">
@@ -385,7 +385,7 @@ function AlgorithmCard({ algorithm }: { algorithm: DsaAlgorithm }) {
       </div>
 
       <div className="mt-4">
-        <h4 className="text-xs font-medium text-mist-500">Practise it</h4>
+        <h3 className="text-xs font-medium text-mist-500">Practise it</h3>
         <div className="mt-2">
           <RelatedProblems
             ids={algorithm.problemIds}

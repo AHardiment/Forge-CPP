@@ -357,6 +357,7 @@ npm test                  # 98 fast tests: output comparison, diagnostics, XP/le
 npm run verify:content    # compiles and runs every solution against every test with the real compiler
 npm run typecheck
 npm run build
+npm run test:a11y        # axe-core scan of main routes in Electron (needs a display session)
 ```
 
 ---
@@ -367,11 +368,20 @@ MIT. See [LICENSE](LICENSE).
 
 ## Accessibility and responsiveness
 
-- Logical landmarks, keyboard-reachable navigation, skip-free focus order, visible focus
-  rings on interactive elements, ARIA labels on icon-only controls, dialogs with Escape
-  handling and focus management.
+FORGE targets **WCAG 2.2 Level AA**. It is not yet fully audited and the in-app statement
+says so. Read the [Accessibility Statement](src/features/accessibility/AccessibilityPage.tsx)
+in the app at `/accessibility` (linked from the footer) and the developer guide in
+[docs/ACCESSIBILITY.md](docs/ACCESSIBILITY.md).
+
+- Landmarks, headings, a skip link, visible focus rings, keyboard dialogs with focus trap
+  and focus return, and labelled icon-only controls.
+- Contrast tokens meet AA in dark and light themes; automated axe-core scans cover the
+  main routes, the Settings dialog and onboarding (`npm run test:a11y`).
+- Charts have text summaries and data tables. The split-pane divider works with arrow,
+  Home and End keys, not only dragging.
 - Reduced motion: `prefers-reduced-motion` and the Settings → Motion toggle suppress
   animation; the app also respects the OS setting for the celebration overlay.
-- Layouts are responsive: the desktop split-pane workspace is the primary coding
-  experience; lesson reading, flashcards, progress, labs and the dashboard reflow for
-  tablet and mobile, with a bottom tab bar on small screens.
+- Layouts are responsive: tablet and mobile reflow with a bottom tab bar on small screens.
+- Known gaps are listed in the Accessibility Statement: screen reader testing is not
+  complete, some visual labs lack full text alternatives, and 400% zoom has not been
+  checked on every page.

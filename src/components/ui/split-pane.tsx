@@ -1,3 +1,5 @@
+/* eslint-disable jsx-a11y/no-noninteractive-element-interactions, jsx-a11y/no-noninteractive-tabindex --
+   The divider is a focusable WAI-ARIA window splitter (role="separator") and needs pointer and key handlers. */
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { cn } from '@/lib/utils';
 
@@ -77,18 +79,35 @@ export function SplitPane({
       <div
         role="separator"
         aria-orientation="vertical"
-        aria-label="Resize panels"
+        aria-label="Resize problem and editor panels. Use left and right arrow keys."
+        aria-valuemin={Math.round(minRatio * 100)}
+        aria-valuemax={Math.round(maxRatio * 100)}
+        aria-valuenow={Math.round(ratio * 100)}
         tabIndex={0}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerUp}
         onKeyDown={(event) => {
-          if (event.key === 'ArrowLeft') setRatio((r) => Math.max(minRatio, r - 0.03));
-          if (event.key === 'ArrowRight') setRatio((r) => Math.min(maxRatio, r + 0.03));
+          if (event.key === 'ArrowLeft') {
+            event.preventDefault();
+            setRatio((r) => Math.max(minRatio, r - 0.03));
+          }
+          if (event.key === 'ArrowRight') {
+            event.preventDefault();
+            setRatio((r) => Math.min(maxRatio, r + 0.03));
+          }
+          if (event.key === 'Home') {
+            event.preventDefault();
+            setRatio(minRatio);
+          }
+          if (event.key === 'End') {
+            event.preventDefault();
+            setRatio(maxRatio);
+          }
         }}
         className={cn(
-          'group hidden w-2 shrink-0 cursor-col-resize items-center justify-center focus-visible:outline-none lg:flex',
+          'group hidden w-4 shrink-0 cursor-col-resize items-center justify-center rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70 lg:flex',
           dragging && 'select-none',
         )}
       >

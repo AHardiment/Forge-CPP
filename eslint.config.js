@@ -3,6 +3,7 @@ import globals from 'globals';
 import tseslint from 'typescript-eslint';
 import reactHooks from 'eslint-plugin-react-hooks';
 import reactRefresh from 'eslint-plugin-react-refresh';
+import jsxA11y from 'eslint-plugin-jsx-a11y';
 import { defineConfig, globalIgnores } from 'eslint/config';
 
 export default defineConfig([
@@ -30,6 +31,17 @@ export default defineConfig([
       'react-hooks/use-memo': 'off',
       'react-refresh/only-export-components': 'off',
       '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_', varsIgnorePattern: '^_' }],
+    },
+  },
+  {
+    files: ['src/**/*.tsx'],
+    plugins: { 'jsx-a11y': jsxA11y },
+    rules: {
+      ...jsxA11y.flatConfigs.recommended.rules,
+      // Onboarding puts focus in the first field on purpose; dialogs manage focus themselves.
+      'jsx-a11y/no-autofocus': 'off',
+      // React components are often named like wrappers; media elements are shown through accessible components.
+      'jsx-a11y/media-has-caption': 'off',
     },
   },
   {

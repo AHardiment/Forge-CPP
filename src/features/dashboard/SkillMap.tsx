@@ -79,7 +79,6 @@ export function SkillMap() {
                 type="button"
                 onClick={() => navigate(`/path#module-${module.id}`)}
                 title={module.tagline}
-                aria-label={label}
                 className="group absolute flex w-[88px] -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-1.5 rounded-2xl p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70"
                 style={{ left: `${x}%`, top: `${y}%` }}
               >
@@ -129,6 +128,9 @@ export function SkillMap() {
                     {completed}/{total}
                   </span>
                 ) : null}
+                <span className="sr-only">
+                  Module {module.number}: {label}
+                </span>
               </button>
             );
           })}

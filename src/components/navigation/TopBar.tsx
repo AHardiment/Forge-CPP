@@ -41,7 +41,7 @@ export function TopBar({ onOpenShortcuts }: { onOpenShortcuts?: () => void }) {
     <>
       <header className="forge-topbar fixed inset-x-0 top-0 z-30 flex h-14 items-center justify-between gap-2 border-b border-white/[0.06] bg-ink-900/90 px-3 backdrop-blur-xl sm:px-5 lg:left-[78px]">
         <div className="flex min-w-0 items-center gap-3">
-          <Link to="/" className="flex shrink-0 items-center gap-2 lg:hidden" aria-label="FORGE dashboard">
+          <Link to="/" className="flex shrink-0 items-center gap-2 lg:hidden">
             <BrandMark className="h-8 w-8 rounded-lg text-base" />
             <span className="hidden font-display text-sm font-semibold tracking-[0.16em] text-mist-50 sm:inline">FORGE</span>
             <span
@@ -51,11 +51,7 @@ export function TopBar({ onOpenShortcuts }: { onOpenShortcuts?: () => void }) {
               Beta
             </span>
           </Link>
-          <Link
-            to="/"
-            className="forge-desktop-brand shrink-0 items-center gap-2"
-            aria-label="FORGE dashboard"
-          >
+          <Link to="/" className="forge-desktop-brand shrink-0 items-center gap-2">
             <BrandMark className="h-8 w-8 rounded-lg text-base" />
             <span className="font-display text-sm font-semibold tracking-[0.16em] text-mist-50">FORGE</span>
             <span
@@ -115,12 +111,12 @@ export function TopBar({ onOpenShortcuts }: { onOpenShortcuts?: () => void }) {
             type="button"
             onClick={() => setSettingsOpen(true)}
             className="group inline-flex h-9 items-center gap-2 rounded-xl px-2 text-mist-400 transition-colors hover:bg-white/[0.05] hover:text-mist-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70"
-            aria-label="Open settings"
           >
-            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white/[0.07] font-display text-[11px] font-semibold text-mist-200">
+            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white/[0.07] font-display text-[11px] font-semibold text-mist-200" aria-hidden="true">
               {(profile?.displayName ?? 'L').slice(0, 1).toUpperCase()}
             </span>
             <span className="hidden max-w-[120px] truncate text-xs font-medium text-mist-300 xl:inline">{level.title}</span>
+            <span className="sr-only">Open settings</span>
             <Settings className="h-3.5 w-3.5 text-mist-500 transition-colors group-hover:text-mist-200" aria-hidden="true" />
           </button>
         </div>

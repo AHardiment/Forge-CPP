@@ -9,7 +9,7 @@ export interface SegmentedOption<T extends string> {
   disabled?: boolean;
 }
 
-/** Accessible quiet tab selector (role="tablist"). Active tab is a soft neutral fill, not a colour. */
+/** Accessible toggle group for filters and views. Active option uses aria-pressed and a neutral fill. */
 export function Segmented<T extends string>({
   options,
   value,
@@ -27,7 +27,7 @@ export function Segmented<T extends string>({
 }) {
   return (
     <div
-      role="tablist"
+      role="group"
       aria-label={ariaLabel}
       className={cn('no-scrollbar inline-flex max-w-full items-center gap-1 overflow-x-auto', className)}
     >
@@ -37,8 +37,7 @@ export function Segmented<T extends string>({
           <button
             key={option.value}
             type="button"
-            role="tab"
-            aria-selected={active}
+            aria-pressed={active}
             disabled={option.disabled}
             onClick={() => onChange(option.value)}
             className={cn(

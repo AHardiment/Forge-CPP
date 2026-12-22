@@ -326,6 +326,40 @@ export default function DashboardPage() {
                   );
                 })}
               </div>
+              <details className="mt-3 text-xs text-mist-400">
+                <summary className="cursor-pointer rounded py-1 font-medium text-mist-300 hover:text-mist-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70">
+                  View data table: XP per day
+                </summary>
+                <div className="mt-2 overflow-x-auto">
+                  <table className="w-full border-collapse text-left text-xs">
+                    <caption className="sr-only">XP and minutes for each day this week</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col" className="border border-white/10 bg-white/[0.04] px-2 py-1.5 font-medium text-mist-200">
+                          Day
+                        </th>
+                        <th scope="col" className="border border-white/10 bg-white/[0.04] px-2 py-1.5 font-medium text-mist-200">
+                          XP
+                        </th>
+                        <th scope="col" className="border border-white/10 bg-white/[0.04] px-2 py-1.5 font-medium text-mist-200">
+                          Minutes
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {week.map((day) => (
+                        <tr key={day.key}>
+                          <th scope="row" className="border border-white/10 px-2 py-1.5 font-normal text-mist-200">
+                            {weekdayLabel(day.key)}
+                          </th>
+                          <td className="border border-white/10 px-2 py-1.5 text-mist-300">{day.xp}</td>
+                          <td className="border border-white/10 px-2 py-1.5 text-mist-300">{Math.round(day.minutes)}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </details>
               <p className="mt-4 text-xs leading-5 text-mist-500">
                 {weekXp === 0
                   ? 'No XP yet this week. One lesson is enough to start the line.'

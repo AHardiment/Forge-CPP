@@ -1,8 +1,9 @@
-import { Suspense, useEffect, useState } from 'react';
-import { Outlet, useLocation } from 'react-router-dom';
+import { Suspense, useEffect, useRef, useState } from 'react';
+import { Link, Outlet, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { useUiStore } from '@/stores/uiStore';
 import { cn } from '@/lib/utils';
+import { APP_STAGE, APP_VERSION } from '@/lib/appInfo';
 import { ErrorBoundary } from '@/components/feedback/ErrorBoundary';
 import { PageLoader } from '@/components/feedback/EmptyState';
 import { NotificationStack } from '@/components/feedback/NotificationStack';
@@ -32,6 +33,7 @@ export function AppShell() {
   const location = useLocation();
   const reduce = useReducedMotion();
   const [shortcutsOpen, setShortcutsOpen] = useState(false);
+  const mainRef = useRef<HTMLElement | null>(null);
 
   // Press `?` outside a text field to open the shortcut sheet.
   useEffect(() => {
@@ -48,6 +50,16 @@ export function AppShell() {
 
   return (
     <div className="relative min-h-screen">
+      <a
+        href="#main-content"
+        onClick={(event) => {
+          event.preventDefault();
+          mainRef.current?.focus();
+        }}
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-xl focus:bg-cyan-400 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-ink-950"
+      >
+        Skip to main content
+      </a>
       {!focusMode ? <NavRail /> : null}
       {!focusMode ? <TopBar onOpenShortcuts={() => setShortcutsOpen(true)} /> : null}
       {IS_DESKTOP && focusMode ? (
@@ -55,6 +67,9 @@ export function AppShell() {
       ) : null}
 
       <main
+        id="main-content"
+        ref={mainRef}
+        tabIndex={-1}
         className={cn(
           'min-h-screen transition-[padding] duration-200',
           !focusMode && 'lg:pl-[78px]',
@@ -86,6 +101,19 @@ export function AppShell() {
         </div>
       </main>
 
+      {!focusMode ? (
+        <footer className="border-t border-white/[0.06] px-5 py-5 text-center text-xs text-mist-400 lg:pl-[78px]">
+          <p>
+            {APP_STAGE} {APP_VERSION} · MIT License ·{' '}
+            <Link
+              to="/accessibility"
+              className="underline underline-offset-2 hover:text-mist-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70"
+            >
+              Accessibility statement
+            </Link>
+          </p>
+        </footer>
+      ) : null}
       {!focusMode ? <MobileNav /> : null}
       <NotificationStack />
       <ShortcutSheet open={shortcutsOpen} onClose={() => setShortcutsOpen(false)} />

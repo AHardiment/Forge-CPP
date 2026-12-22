@@ -67,6 +67,7 @@ packaged by the release workflow. For quick development without packaging, use
 | `npm run build` | Type-check (`tsc --noEmit`) and build the production bundle into `dist/`. |
 | `npm run preview` | Serve the built app (the execution plugin is active here too). |
 | `npm run typecheck` | TypeScript strict check. |
+| `npm run lint` | ESLint check (TypeScript, React hooks, general JS rules). |
 | `npm test` | Unit tests for core logic and content integrity (`tests/logic.test.ts`). |
 | `npm run verify:content` | Slow but real: compiles and runs **every** authored solution (all 96 library problems, all guided exercises, all independent challenges) with the local runner against every public and hidden test. Takes about 17 minutes on a laptop. |
 

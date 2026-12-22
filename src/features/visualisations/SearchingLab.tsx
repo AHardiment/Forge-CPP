@@ -720,7 +720,7 @@ function makePairPuzzle(seed: number): { arr: number[]; target: number } {
   for (let i = 0; i < arr.length; i++) {
     for (let j = i + 1; j < arr.length; j++) sums.add((arr[i] as number) + (arr[j] as number));
   }
-  let i = Math.floor(rnd() * arr.length);
+  const i = Math.floor(rnd() * arr.length);
   let j = Math.floor(rnd() * arr.length);
   if (i === j) j = (j + 1) % arr.length;
   let target = (arr[i] as number) + (arr[j] as number);

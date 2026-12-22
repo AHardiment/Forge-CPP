@@ -11,7 +11,7 @@
       var meta = document.querySelector('meta[name="theme-color"]');
       if (meta) meta.setAttribute('content', '#f6f7fb');
     }
-  } catch (error) {
+  } catch {
     /* Storage blocked or malformed. Keep the dark default. */
   }
 })();

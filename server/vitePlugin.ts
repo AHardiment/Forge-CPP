@@ -69,7 +69,7 @@ export function requestRejection(req: IncomingMessage): { status: number; error:
 
   const origin = req.headers.origin;
   if (typeof origin === 'string' && origin.length > 0) {
-    let originHost = '';
+    let originHost: string;
     try {
       originHost = new URL(origin).host.toLowerCase();
     } catch {

@@ -295,7 +295,7 @@ export async function explainSelection(
     return { ok: false, code: 'upstream_error', error: 'Could not reach the AI provider. Check your internet connection and try again.' };
   }
 
-  let payload: unknown = null;
+  let payload: unknown;
   try {
     payload = await response.json();
   } catch {

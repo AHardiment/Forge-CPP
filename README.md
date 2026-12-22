@@ -27,6 +27,26 @@ The app needs a C++ compiler on your machine to run code:
 The AI explainer is optional and off until you add your own free API key. Voice read-out
 uses the system voice and needs no key.
 
+## Screenshots
+
+Screens shown with sample progress data.
+
+| Dashboard | Learning path |
+| --- | --- |
+| ![Dashboard](docs/screenshots/dashboard.png) | ![Learning path](docs/screenshots/learning-path.png) |
+
+| Lesson | Challenge workspace |
+| --- | --- |
+| ![Lesson](docs/screenshots/lesson.png) | ![Challenge](docs/screenshots/challenge.png) |
+
+| Visual lab | Flashcards |
+| --- | --- |
+| ![Sorting lab](docs/screenshots/lab.png) | ![Flashcards](docs/screenshots/flashcards.png) |
+
+| Progress and analytics |
+| --- |
+| ![Progress](docs/screenshots/progress.png) |
+
 ---
 
 ## Run from source

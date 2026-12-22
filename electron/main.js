@@ -60,7 +60,7 @@ async function createWindow() {
     height: 900,
     minWidth: 960,
     minHeight: 640,
-    title: 'FORGE',
+    title: `FORGE ${app.getVersion()} Beta`,
     backgroundColor: '#0b1118',
     icon: appIconPath(),
     // macOS: hide the grey title bar but keep the native close/minimise/zoom buttons

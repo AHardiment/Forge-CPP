@@ -5,6 +5,7 @@ import { useForgeStore } from '@/stores/forgeStore';
 import { dateKey } from '@/lib/date';
 import { getLevelInfo } from '@/services/progress/scoring';
 import { Progress } from '@/components/ui/progress';
+import { APP_STAGE, APP_VERSION } from '@/lib/appInfo';
 import { BrandMark } from './NavRail';
 import { SessionControl } from './SessionControl';
 import { SettingsDialog } from './SettingsDialog';
@@ -43,6 +44,12 @@ export function TopBar({ onOpenShortcuts }: { onOpenShortcuts?: () => void }) {
           <Link to="/" className="flex shrink-0 items-center gap-2 lg:hidden" aria-label="FORGE dashboard">
             <BrandMark className="h-8 w-8 rounded-lg text-base" />
             <span className="hidden font-display text-sm font-semibold tracking-[0.16em] text-mist-50 sm:inline">FORGE</span>
+            <span
+              className="rounded-md border border-amber-400/25 bg-amber-400/[0.08] px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-[0.12em] text-amber-300"
+              title={`FORGE ${APP_VERSION} ${APP_STAGE}`}
+            >
+              Beta
+            </span>
           </Link>
           <Link
             to="/"
@@ -51,6 +58,12 @@ export function TopBar({ onOpenShortcuts }: { onOpenShortcuts?: () => void }) {
           >
             <BrandMark className="h-8 w-8 rounded-lg text-base" />
             <span className="font-display text-sm font-semibold tracking-[0.16em] text-mist-50">FORGE</span>
+            <span
+              className="rounded-md border border-amber-400/25 bg-amber-400/[0.08] px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-[0.12em] text-amber-300"
+              title={`FORGE ${APP_VERSION} ${APP_STAGE}`}
+            >
+              Beta
+            </span>
           </Link>
           <DailyGoal />
         </div>

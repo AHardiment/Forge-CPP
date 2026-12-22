@@ -56,9 +56,21 @@ jobs:
           name: FORGE-${{ matrix.name }}
           path: FORGE-*.zip
 
-      - name: Attach to GitHub release
-        if: startsWith(github.ref, 'refs/tags/v')
+  release:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+
+      - name: Create release and upload zips
         shell: bash
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh release upload "${GITHUB_REF_NAME}" FORGE-*.zip --clobber --repo "${GITHUB_REPOSITORY}"
+        run: |
+          gh release view "${GITHUB_REF_NAME}" --repo "${GITHUB_REPOSITORY}" >/dev/null 2>&1 || gh release create "${GITHUB_REF_NAME}" --repo "${GITHUB_REPOSITORY}" --title "FORGE ${GITHUB_REF_NAME#v} (Beta)" --notes "Early beta build for macOS (Apple silicon) and Windows (x64). Read the README for download steps and the C++ compiler requirement. Back up your progress before you update." --prerelease
+          gh release upload "${GITHUB_REF_NAME}" artifacts/FORGE-*.zip --clobber --repo "${GITHUB_REPOSITORY}"

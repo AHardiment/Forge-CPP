@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { CheckCircle2, Download, RotateCcw, ShieldAlert, Upload } from 'lucide-react';
+import { CheckCircle2, Download, ExternalLink, Info, RotateCcw, ShieldAlert, Upload } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Modal } from '@/components/ui/dialog';
 import { Input, Select, Switch } from '@/components/ui/inputs';
@@ -7,6 +7,7 @@ import { useForgeStore } from '@/stores/forgeStore';
 import { useUiStore } from '@/stores/uiStore';
 import { EDITOR_THEMES, type EditorThemeId } from '@/lib/monaco';
 import { CompilerSettingsStatus } from '@/components/feedback/CompilerReadiness';
+import { APP_NAME, APP_REPO_URL, APP_STAGE, APP_VERSION } from '@/lib/appInfo';
 import { backupFileName, parseBackup, serialiseBackup } from '@/services/persistence/transfer';
 import type { CppStandard, ProgressState, ThemeMode } from '@/types';
 
@@ -267,6 +268,35 @@ export function SettingsDialog({ open, onClose }: { open: boolean; onClose: () =
               </Button>
             </div>
           )}
+        </section>
+
+        <section className="pt-3">
+          <h3 className="mb-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-mist-500">About</h3>
+          <div className="rounded-xl border border-white/[0.07] bg-ink-900/60 p-3.5">
+            <p className="flex items-center gap-2 text-sm font-medium text-mist-100">
+              <Info className="h-4 w-4 text-cyan-300" aria-hidden="true" />
+              {APP_NAME} {APP_VERSION}
+              <span className="rounded-md border border-amber-400/25 bg-amber-400/[0.08] px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-[0.12em] text-amber-300">
+                {APP_STAGE}
+              </span>
+            </p>
+            <p className="mt-1.5 text-xs leading-5 text-mist-400">
+              This is an early beta. Features and saved progress formats may change before version 1.0. Back up your
+              progress before you update, and report bugs on GitHub.
+            </p>
+            <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
+              <a
+                href={`${APP_REPO_URL}/issues`}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 text-cyan-300 underline underline-offset-2"
+              >
+                Report a bug
+                <ExternalLink className="h-3 w-3" aria-hidden="true" />
+              </a>
+              <span className="text-mist-500">MIT License</span>
+            </div>
+          </div>
         </section>
       </div>
       </Modal>

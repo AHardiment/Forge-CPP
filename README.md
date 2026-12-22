@@ -7,7 +7,9 @@ timed mock tests and progress tracking.
 It runs fully on your own machine. There is no account and no FORGE server. Progress is
 saved in local storage, and a local C++ compiler builds and runs your code.
 
-## Download
+## Download (Beta 0.2.0)
+
+FORGE is in early beta. Features and saved progress formats may change before version 1.0. Back up your progress before you update.
 
 Grab the latest app from the [Releases](../../releases) page:
 

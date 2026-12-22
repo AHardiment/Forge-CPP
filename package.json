@@ -1,7 +1,7 @@
 {
   "name": "forge-cpp-platform",
   "private": true,
-  "version": "1.0.0",
+  "version": "0.2.0",
   "type": "module",
   "description": "FORGE: Build the mind behind the code. An interactive C++ learning platform.",
   "main": "electron/main.js",

@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { packager } from '@electron/packager';
@@ -14,6 +15,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const target = process.argv[2] === 'win' ? 'win32' : 'darwin';
 const isWin = target === 'win32';
 const arch = isWin ? 'x64' : 'arm64';
+const pkg = JSON.parse(readFileSync(path.join(root, 'package.json'), 'utf8'));
 
 const ignore = [
   /^\/release($|\/)/,
@@ -40,7 +42,7 @@ const options = {
   // Keep app files loose so users can drop an optional .env.local next to them.
   asar: false,
   icon: path.join(root, 'build', isWin ? 'icon.ico' : 'icon.icns'),
-  appVersion: '1.0.0',
+  appVersion: pkg.version,
   ignore,
   ...(isWin
     ? {

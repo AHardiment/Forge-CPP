@@ -16,6 +16,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/inputs';
 import { BrandMark } from '@/components/navigation/NavRail';
 import { CompilerStatusCard } from '@/components/feedback/CompilerReadiness';
+import { APP_STAGE, APP_VERSION } from '@/lib/appInfo';
 import { useForgeStore } from '@/stores/forgeStore';
 import { cn } from '@/lib/utils';
 
@@ -60,6 +61,9 @@ export function Onboarding() {
           <div className="flex items-center gap-3">
             <BrandMark />
             <span className="font-display text-lg font-semibold tracking-[0.22em] text-mist-50">FORGE</span>
+            <span className="rounded-md border border-amber-400/25 bg-amber-400/[0.08] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-amber-300">
+              {APP_STAGE} {APP_VERSION}
+            </span>
           </div>
 
           <h1 className="mt-8 font-display text-4xl font-semibold leading-[1.04] tracking-tight text-mist-50 sm:text-5xl lg:text-[56px]">
@@ -88,6 +92,9 @@ export function Onboarding() {
           <p className="mt-4 flex items-center gap-2 text-xs text-mist-500">
             <ShieldCheck className="h-4 w-4 text-lime-400" aria-hidden="true" />
             No account needed. Your progress stays on this computer.
+          </p>
+          <p className="mt-2 text-[11px] leading-4 text-mist-500">
+            Early beta {APP_VERSION}. Some features and saved progress formats may change before version 1.0.
           </p>
         </motion.div>
 

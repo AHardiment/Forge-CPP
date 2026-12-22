@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { CheckCircle2, Download, ExternalLink, Info, RotateCcw, ShieldAlert, Upload } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Modal } from '@/components/ui/dialog';
@@ -294,6 +295,13 @@ export function SettingsDialog({ open, onClose }: { open: boolean; onClose: () =
                 Report a bug
                 <ExternalLink className="h-3 w-3" aria-hidden="true" />
               </a>
+              <Link
+                to="/accessibility"
+                onClick={onClose}
+                className="text-cyan-300 underline underline-offset-2"
+              >
+                Accessibility statement
+              </Link>
               <span className="text-mist-500">MIT License</span>
             </div>
           </div>

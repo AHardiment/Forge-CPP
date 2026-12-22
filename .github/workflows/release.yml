@@ -18,10 +18,12 @@ jobs:
           - os: macos-latest
             name: macOS-arm64
             package_cmd: npm run package:mac
+            zip_shell: bash
             zip_cmd: ditto -c -k --sequesterRsrc --keepParent release/FORGE-darwin-arm64/FORGE.app FORGE-macOS-arm64.zip
           - os: windows-latest
             name: Windows-x64
             package_cmd: npm run package:win
+            zip_shell: pwsh
             zip_cmd: Compress-Archive -Path release/FORGE-win32-x64 -DestinationPath FORGE-Windows-x64.zip
     runs-on: ${{ matrix.os }}
     steps:
@@ -43,7 +45,7 @@ jobs:
       - run: ${{ matrix.package_cmd }}
 
       - name: Zip the app
-        shell: bash
+        shell: ${{ matrix.zip_shell }}
         run: ${{ matrix.zip_cmd }}
 
       - name: Upload build artifact

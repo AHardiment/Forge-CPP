@@ -3,6 +3,131 @@ import { compilerInfo, executeCpp, type ExecuteInput } from './executor';
 import { explainSelection, type EnvMap } from './explainer';
 
 const MAX_BODY_BYTES = 300_000;
+const UPDATE_CACHE_MS = 10 * 60 * 1000;
+const RELEASES_URL = 'https://api.github.com/repos/AHardiment/Forge-CPP/releases?per_page=20';
+
+interface UpdateRelease {
+  version: string;
+  tag: string;
+  name: string;
+  htmlUrl: string;
+  publishedAt: string;
+  prerelease: boolean;
+  notes: string;
+  assets: Array<{ name: string; url: string; size: number }>;
+}
+
+type UpdateApiResponse = { ok: true; release: UpdateRelease } | { ok: false; error: string };
+
+let updateCache: { at: number; payload: UpdateApiResponse } | null = null;
+
+function asRecord(value: unknown): Record<string, unknown> | null {
+  return value !== null && typeof value === 'object' ? (value as Record<string, unknown>) : null;
+}
+
+/** Parse a release tag such as `v0.3.0` or `v0.3.0-beta.1`. Returns null for other tags. */
+function parseReleaseVersion(value: string): { parts: [number, number, number]; prerelease: string | null } | null {
+  const match = /^v?(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z.-]+))?$/.exec(value.trim());
+  if (!match) return null;
+  return {
+    parts: [Number(match[1]), Number(match[2]), Number(match[3])],
+    prerelease: match[4] ?? null,
+  };
+}
+
+function comparePrerelease(a: string | null, b: string | null): number {
+  if (a === b) return 0;
+  if (a === null) return 1;
+  if (b === null) return -1;
+  const aParts = a.split('.');
+  const bParts = b.split('.');
+  for (let i = 0; i < Math.max(aParts.length, bParts.length); i += 1) {
+    const x = aParts[i];
+    const y = bParts[i];
+    if (x === undefined) return -1;
+    if (y === undefined) return 1;
+    const xNum = /^\d+$/.test(x) ? Number(x) : null;
+    const yNum = /^\d+$/.test(y) ? Number(y) : null;
+    if (xNum !== null && yNum !== null) {
+      if (xNum !== yNum) return xNum - yNum;
+    } else if (xNum !== null) {
+      return -1;
+    } else if (yNum !== null) {
+      return 1;
+    } else if (x !== y) {
+      return x < y ? -1 : 1;
+    }
+  }
+  return 0;
+}
+
+function compareReleaseVersions(a: string, b: string): number {
+  const left = parseReleaseVersion(a);
+  const right = parseReleaseVersion(b);
+  if (!left || !right) return 0;
+  for (let i = 0; i < 3; i += 1) {
+    const l = left.parts[i] ?? 0;
+    const r = right.parts[i] ?? 0;
+    if (l !== r) return l - r;
+  }
+  return comparePrerelease(left.prerelease, right.prerelease);
+}
+
+/**
+ * Ask GitHub for the newest published release. Prereleases count too because
+ * beta builds are published as prereleases. Drafts are ignored.
+ */
+async function fetchLatestRelease(): Promise<UpdateRelease> {
+  const response = await fetch(RELEASES_URL, {
+    headers: {
+      Accept: 'application/vnd.github+json',
+      'User-Agent': 'FORGE-update-check',
+      'X-GitHub-Api-Version': '2022-11-28',
+    },
+    signal: AbortSignal.timeout(8000),
+  });
+  if (!response.ok) {
+    if (response.status === 403 || response.status === 429) {
+      throw new Error('GitHub is rate-limiting update checks. Try again later.');
+    }
+    throw new Error('GitHub did not answer the update check.');
+  }
+  const raw = (await response.json()) as unknown;
+  if (!Array.isArray(raw)) throw new Error('GitHub returned an unexpected answer.');
+
+  let best: UpdateRelease | null = null;
+  for (const item of raw) {
+    const record = asRecord(item);
+    if (!record || record.draft === true) continue;
+    const tag = typeof record.tag_name === 'string' ? record.tag_name.trim() : '';
+    const parsed = parseReleaseVersion(tag);
+    if (!parsed) continue;
+    const version = tag.replace(/^v/, '');
+    const assetsRaw = Array.isArray(record.assets) ? record.assets : [];
+    const assets = assetsRaw.flatMap((asset) => {
+      const entry = asRecord(asset);
+      if (!entry || typeof entry.name !== 'string' || typeof entry.browser_download_url !== 'string') return [];
+      return [{
+        name: entry.name,
+        url: entry.browser_download_url,
+        size: typeof entry.size === 'number' ? entry.size : 0,
+      }];
+    });
+    const candidate: UpdateRelease = {
+      version,
+      tag,
+      name: typeof record.name === 'string' && record.name.trim() ? record.name.trim() : `FORGE ${version}`,
+      htmlUrl: typeof record.html_url === 'string' ? record.html_url : 'https://github.com/AHardiment/Forge-CPP/releases',
+      publishedAt: typeof record.published_at === 'string' ? record.published_at : '',
+      prerelease: record.prerelease === true,
+      notes: typeof record.body === 'string' ? record.body.slice(0, 2000) : '',
+      assets,
+    };
+    if (!best || compareReleaseVersions(candidate.version, best.version) > 0) best = candidate;
+  }
+  if (!best) throw new Error('No releases were found on GitHub.');
+  return best;
+}
 
 /**
  * Content Security Policy for the built app (`vite preview` and the desktop
@@ -127,6 +252,31 @@ export function apiHandler(req: IncomingMessage, res: ServerResponse, url: strin
 
   if (url === '/health' && req.method === 'GET') {
     sendJson(res, 200, compilerInfo());
+    return true;
+  }
+
+  if (url === '/update') {
+    if (req.method !== 'GET') {
+      sendJson(res, 405, { ok: false, error: 'Use GET /api/update.' });
+      return true;
+    }
+    if (updateCache && Date.now() - updateCache.at < UPDATE_CACHE_MS) {
+      sendJson(res, 200, updateCache.payload);
+      return true;
+    }
+    fetchLatestRelease()
+      .then((release) => {
+        const payload: UpdateApiResponse = { ok: true, release };
+        updateCache = { at: Date.now(), payload };
+        sendJson(res, 200, payload);
+      })
+      .catch((error: unknown) => {
+        const payload: UpdateApiResponse = {
+          ok: false,
+          error: error instanceof Error ? error.message : 'Could not check GitHub for updates.',
+        };
+        sendJson(res, 200, payload);
+      });
     return true;
   }
 

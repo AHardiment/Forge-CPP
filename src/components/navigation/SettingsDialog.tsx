@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { CheckCircle2, Download, ExternalLink, Info, RotateCcw, ShieldAlert, Upload } from 'lucide-react';
+import { CheckCircle2, Download, ExternalLink, Info, RefreshCw, RotateCcw, ShieldAlert, Upload } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Modal } from '@/components/ui/dialog';
 import { Input, Select, Switch } from '@/components/ui/inputs';
@@ -10,6 +10,7 @@ import { EDITOR_THEMES, type EditorThemeId } from '@/lib/monaco';
 import { CompilerSettingsStatus } from '@/components/feedback/CompilerReadiness';
 import { APP_NAME, APP_REPO_URL, APP_STAGE, APP_VERSION } from '@/lib/appInfo';
 import { backupFileName, parseBackup, serialiseBackup } from '@/services/persistence/transfer';
+import { checkForUpdates, type UpdateCheckResult } from '@/services/updates/updateCheck';
 import type { CppStandard, ProgressState, ThemeMode } from '@/types';
 
 function Row({ label, hint, children }: { label: string; hint?: string; children: React.ReactNode }) {
@@ -35,7 +36,19 @@ export function SettingsDialog({ open, onClose }: { open: boolean; onClose: () =
   const [confirmReset, setConfirmReset] = useState(false);
   const [importError, setImportError] = useState<string | null>(null);
   const [pendingImport, setPendingImport] = useState<ProgressState | null>(null);
+  const [checkingUpdate, setCheckingUpdate] = useState(false);
+  const [updateResult, setUpdateResult] = useState<UpdateCheckResult | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+
+  const handleCheckUpdate = async () => {
+    setCheckingUpdate(true);
+    setUpdateResult(null);
+    try {
+      setUpdateResult(await checkForUpdates());
+    } finally {
+      setCheckingUpdate(false);
+    }
+  };
 
   const handleExport = () => {
     const json = serialiseBackup(useForgeStore.getState());
@@ -92,6 +105,8 @@ export function SettingsDialog({ open, onClose }: { open: boolean; onClose: () =
       setConfirmReset(false);
       setImportError(null);
       setPendingImport(null);
+      setCheckingUpdate(false);
+      setUpdateResult(null);
     }
   }
 
@@ -303,6 +318,54 @@ export function SettingsDialog({ open, onClose }: { open: boolean; onClose: () =
                 Accessibility statement
               </Link>
               <span className="text-mist-500">MIT License</span>
+            </div>
+            <div className="mt-3 border-t border-white/[0.07] pt-3">
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <p className="text-sm font-medium text-mist-100">Updates</p>
+                  <p className="mt-0.5 text-xs leading-5 text-mist-500">
+                    FORGE checks GitHub for a newer version when it starts and when you press the button. No personal
+                    data is sent.
+                  </p>
+                </div>
+                <Button variant="secondary" size="sm" onClick={handleCheckUpdate} disabled={checkingUpdate}>
+                  <RefreshCw className={checkingUpdate ? 'h-3.5 w-3.5 animate-spin' : 'h-3.5 w-3.5'} aria-hidden="true" />
+                  {checkingUpdate ? 'Checking…' : 'Check for updates'}
+                </Button>
+              </div>
+              {updateResult ? (
+                <div className="mt-2 text-xs leading-5" role="status">
+                  {updateResult.status === 'available' ? (
+                    <p className="text-mist-200">
+                      <span className="font-medium text-mist-50">FORGE {updateResult.release.version} is available.</span>{' '}
+                      <a
+                        href={updateResult.download.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1 text-cyan-300 underline underline-offset-2"
+                      >
+                        {updateResult.download.label}
+                        <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                      </a>{' '}
+                      <a
+                        href={updateResult.release.htmlUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1 text-cyan-300 underline underline-offset-2"
+                      >
+                        Release notes
+                        <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                      </a>
+                    </p>
+                  ) : updateResult.status === 'current' ? (
+                    <p className="text-mist-300">You have the latest version ({APP_VERSION}).</p>
+                  ) : (
+                    <p className="text-rose-300" role="alert">
+                      {updateResult.message}
+                    </p>
+                  )}
+                </div>
+              ) : null}
             </div>
           </div>
         </section>

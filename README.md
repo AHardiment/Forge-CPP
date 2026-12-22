@@ -20,6 +20,8 @@ The builds are not code-signed, so macOS Gatekeeper or Windows SmartScreen shows
 warning on first open. On macOS, right-click FORGE in Applications and choose Open (only
 the first time). On Windows, choose More info then Run anyway.
 
+FORGE checks GitHub for a newer release on startup and from Settings → About. If one exists, it shows a notice with the download link for your platform. The check sends no personal data.
+
 The app needs a C++ compiler on your machine to run code:
 
 - **macOS**: `clang++` from Xcode Command Line Tools (`xcode-select --install`).

@@ -20,9 +20,11 @@ jobs:
           - os: macos-15-intel
             name: macOS-arm64
             package_cmd: npm run package:mac
+            artifact_path: release/FORGE-macOS-arm64.dmg
           - os: windows-latest
-            name: Windows-x64
+            name: Windows-X64
             package_cmd: npm run package:win
+            artifact_path: FORGE-Setup-win64.exe
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -60,9 +62,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: FORGE-${{ matrix.name }}
-          path: |
-            FORGE-macOS-arm64.dmg
-            FORGE-Setup-win64.exe
+          path: ${{ matrix.artifact_path }}
           if-no-files-found: error
 
   release:

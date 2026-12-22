@@ -33,7 +33,21 @@ try {
   symlinkSync('/Applications', path.join(staging, 'Applications'));
   execFileSync(
     'hdiutil',
-    ['create', '-volname', 'FORGE', '-fs', 'HFS+', '-srcfolder', staging, '-ov', '-format', 'UDZO', output],
+    [
+      'create',
+      '-volname',
+      'FORGE',
+      '-fs',
+      'HFS+',
+      '-srcfolder',
+      staging,
+      '-ov',
+      '-format',
+      'UDZO',
+      '-imagekey',
+      'zlib-level=1',
+      output,
+    ],
     { stdio: 'inherit' },
   );
   console.log(`DMG: ${output}`);
